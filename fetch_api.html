@@ -1,0 +1,69 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch api</title>
+</head>
+<body>
+    <h1>Tech News</h1>
+    <p>
+        <button class="topic" data-topic="AI">AI</button>
+        <button class="topic" data-topic="Javascript">Javascript</button>
+        <button class="topic" data-topic="Startup">Startup</button>
+        <button class="topic" data-topic="programming">programming</button>
+    </p>
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News App</title>
+</head>
+<body>
+
+<h1>Latest News</h1>
+<button id="loadNews">Load News</button>
+
+<div id="news"></div>
+
+<script>
+
+const btn = document.getElementById("loadNews")
+
+btn.addEventListener("click", getNews)
+
+function getNews(){
+
+fetch("https://newsapi.org/v2/top-headlines?country=us&apiKey=2ad855d3e405488db07412651df566f7 ")
+
+.then(response => response.json())
+
+.then(data => {
+
+let articles = data.articles
+let output = ""
+
+articles.forEach(article => {
+
+output += `
+<h3> <a href="${article.url}" target="_blank">
+${article.title}</h3>
+<p>${article.description}</p>
+<hr>
+`
+
+})
+
+document.getElementById("news").innerHTML = output
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
